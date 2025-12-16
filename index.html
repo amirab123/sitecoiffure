@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Élégance ✂️</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div id="app">
+  <!-- Header -->
+  <header class="bg-black text-white">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">Salon Élégance</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-pink-400">Accueil</a>
+        <a href="#services" class="hover:text-pink-400">Services</a>
+        <a href="#reservation" class="hover:text-pink-400">Réservation</a>
+        <a href="#contact" class="hover:text-pink-400">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-[url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9')] bg-cover bg-center text-white">
+    <div class="bg-black/60">
+      <div class="max-w-7xl mx-auto text-center py-28 px-4">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Votre beauté, notre passion</h2>
+        <p class="mb-6 text-lg">Coiffure moderne • Coloration • Soins capillaires</p>
+        <button class="bg-pink-500 hover:bg-pink-600 px-6 py-3 rounded-full font-semibold">
+          Prendre rendez-vous
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto py-16 px-4">
+    <h3 class="text-3xl font-bold text-center mb-12">Nos Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-xl shadow p-6 text-center">
+        <h4 class="font-bold text-xl mb-2">Coupe & Brushing</h4>
+        <p class="text-gray-600">Styles modernes adaptés à votre visage.</p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6 text-center">
+        <h4 class="font-bold text-xl mb-2">Coloration</h4>
+        <p class="text-gray-600">Couleurs naturelles et tendances.</p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-6 text-center">
+        <h4 class="font-bold text-xl mb-2">Soins capillaires</h4>
+        <p class="text-gray-600">Hydratation et réparation en profondeur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reservation" class="bg-pink-50 py-16">
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow">
+      <h3 class="text-2xl font-bold text-center mb-6">Réservation</h3>
+      <form @submit.prevent="reserver">
+        <input type="text" v-model="nom" placeholder="Votre nom" class="w-full mb-4 p-3 border rounded" required />
+        <input type="date" v-model="date" class="w-full mb-4 p-3 border rounded" required />
+        <select v-model="service" class="w-full mb-4 p-3 border rounded" required>
+          <option value="">Choisir un service</option>
+          <option>Coupe</option>
+          <option>Coloration</option>
+          <option>Soin</option>
+        </select>
+        <button class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded font-semibold">
+          Confirmer
+        </button>
+      </form>
+      <p v-if="message" class="text-green-600 text-center mt-4">{{ message }}</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-black text-white text-center p-6">
+    <p>📍 Montréal • 📞 514‑123‑4567</p>
+    <p class="text-sm text-gray-400 mt-2">© 2025 Salon Élégance</p>
+  </footer>
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      nom: '',
+      date: '',
+      service: '',
+      message: ''
+    }
+  },
+  methods: {
+    reserver() {
+      this.message = `Merci ${this.nom}, votre rendez-vous est confirmé !`;
+      this.nom = this.date = this.service = '';
+    }
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>
